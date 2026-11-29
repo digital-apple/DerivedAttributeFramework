@@ -16,7 +16,7 @@ public:
 
 		~ConfirmLevelUpAttributeCallbackEx() override = default;
 
-		void Run(RE::IMessageBoxCallback::Message a_message) override;
+		void Run(std::uint8_t Button) override;
 	private:
 		RE::LevelUpMenu* menu;
 		RE::ActorValue attribute;

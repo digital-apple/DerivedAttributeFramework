@@ -53,9 +53,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
     InitializeLogger();
 
-    SKSE::Init(a_skse);
-
-    SKSE::AllocTrampoline(14 * 3);
+    SKSE::Init(a_skse, { .trampoline = true, .trampolineSize = 14 * 3 });
 
     const auto messaging_interface = SKSE::GetMessagingInterface();
 

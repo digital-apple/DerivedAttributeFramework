@@ -107,31 +107,19 @@ void Settings::CreateGameSettings()
 		return;
 	}
 
-	auto sDAF_CurrentlyIncreasing = RE::malloc<RE::Setting>();
-
-	sDAF_CurrentlyIncreasing->name = const_cast<char*>("sDAF_CurrentlyIncreasing");
-	sDAF_CurrentlyIncreasing->data.s = const_cast<char*>("Currently increasing: %s");
+	auto sDAF_CurrentlyIncreasing = new RE::Setting("sDAF_CurrentlyIncreasing", std::string("Currently increasing: %s"));
 
 	stl::emplace_vtable<RE::Setting>(sDAF_CurrentlyIncreasing);
 
-	auto sDAF_Proceed = RE::malloc<RE::Setting>();
-
-	sDAF_Proceed->name = const_cast<char*>("sDAF_Proceed");
-	sDAF_Proceed->data.s = const_cast<char*>("Proceed?");
+	auto sDAF_Proceed = new RE::Setting("sDAF_Proceed", std::string("Proceed?"));
 
 	stl::emplace_vtable<RE::Setting>(sDAF_Proceed);
 
-	auto sDAF_AttributesBeingIncreased = RE::malloc<RE::Setting>();
-
-	sDAF_AttributesBeingIncreased->name = const_cast<char*>("sDAF_AttributesBeingIncreased");
-	sDAF_AttributesBeingIncreased->data.s = const_cast<char*>("Attributes being increased:");
+	auto sDAF_AttributesBeingIncreased = new RE::Setting("sDAF_AttributesBeingIncreased", std::string("Attributes being increased:"));
 
 	stl::emplace_vtable<RE::Setting>(sDAF_AttributesBeingIncreased);
 
-	auto sDAF_Description = RE::malloc<RE::Setting>();
-
-	sDAF_Description->name = const_cast<char*>("sDAF_Description");
-	sDAF_Description->data.s = const_cast<char*>("Choose a derived attribute to increase:");
+	auto sDAF_Description = new RE::Setting("sDAF_Description", std::string("Choose a derived attribute to increase:"));
 
 	stl::emplace_vtable<RE::Setting>(sDAF_Description);
 

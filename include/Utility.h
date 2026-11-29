@@ -9,7 +9,7 @@ namespace Utility
 		const auto value_list = RE::ActorValueList::GetSingleton();
 
 		if (value_list) {
-			result = value_list->LookupActorValueByName(a_raw);
+			result = value_list->LookupActorValueByName(a_raw.data());
 		}
 
 		if (result == RE::ActorValue::kNone) {
@@ -91,13 +91,13 @@ namespace Utility
 		const auto value_list = RE::ActorValueList::GetSingleton();
 
 		if (value_list) {
-			const auto info = value_list->GetActorValue(a_value);
+			const auto info = value_list->GetActorValueInfo(a_value);
 
 			result = info->GetName();
 		}
 
 		if (result.empty()) {
-			const auto raw = std::to_string(a_value);
+			const auto raw = ActorValueToString(a_value);
 
 			std::ranges::for_each(raw, [&result](char i) {
 				if (std::isupper(i) && !result.empty()) {

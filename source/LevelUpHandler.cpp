@@ -4,17 +4,15 @@
 #include "Settings.h"
 #include "Utility.h"
 
-void LevelUpHandler::ConfirmLevelUpAttributeCallbackEx::Run(RE::IMessageBoxCallback::Message a_message)
+void LevelUpHandler::ConfirmLevelUpAttributeCallbackEx::Run(std::uint8_t Button)
 {
 	Lock(false);
 
-	const auto message = static_cast<std::int32_t>(a_message);
-
-	if (message == cancel_index) {
+	if (Button == cancel_index) {
 		return;
 	}
 
-	AttributeHandler::ConstructMessage(menu, attribute, derived_map[message]);
+	AttributeHandler::ConstructMessage(menu, attribute, derived_map[Button]);
 }
 
 auto LevelUpHandler::GetSingleton() -> LevelUpHandler*
@@ -79,6 +77,8 @@ void LevelUpHandler::ConstructMessage(RE::LevelUpMenu* a_menu, const RE::ActorVa
 	if (!sDAF_CurrentlyIncreasing || !sDAF_Description || !sCancel) {
 		Lock(false);
 
+		ERROR("LevelUpHandler::ConstructMessage ~ Failed to obtain GameSettings!");
+
 		return;
 	}
 
@@ -113,11 +113,11 @@ void LevelUpHandler::ConstructMessage(RE::LevelUpMenu* a_menu, const RE::ActorVa
 	message->buttonText.push_back(sCancel->GetString());
 
 	message->isCancellable = true;
-	message->cancelOptionIndex = message->buttonText.size() - 1;
+	message->cancelButtonIndex = message->buttonText.size() - 1;
 
 	message->callback = RE::BSTSmartPointer<RE::IMessageBoxCallback>{ new ConfirmLevelUpAttributeCallbackEx(a_menu, a_attribute, derived_map, message->buttonText.size() - 1) };
 
-	message->QueueMessage();
+	RE::MessageBoxMenu::QueueMessage(message);
 
 	INFO("LevelUpHandler::ConstructMessage ~ Queued Message!");
 }

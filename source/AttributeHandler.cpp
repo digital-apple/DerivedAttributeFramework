@@ -4,9 +4,9 @@
 #include "Settings.h"
 #include "Utility.h"
 
-void AttributeHandler::AttributeHandlerCallback::Run(RE::IMessageBoxCallback::Message a_message)
+void AttributeHandler::AttributeHandlerCallback::Run(std::uint8_t Button)
 {
-	switch (static_cast<std::int32_t>(a_message)) {
+	switch (Button) {
 	case 0:
 		{
 			const auto message_queue = RE::UIMessageQueue::GetSingleton();
@@ -23,7 +23,7 @@ void AttributeHandler::AttributeHandlerCallback::Run(RE::IMessageBoxCallback::Me
 			for (const auto& a : attribute_list) {
 				INFO("AttributeHandler::AttributeHandlerCallback ~ Modifying Actor Value: <{}> by <{}>", Utility::FormatActorValueName(a.first), a.second);
 
-				av_owner->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kPermanent, a.first, a.second);
+				av_owner->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kPermanent, a.first, a.second);
 			}
 
 			player->GetPlayerRuntimeData().skills->AdvanceLevel(0.f);
@@ -97,11 +97,11 @@ void AttributeHandler::ConstructMessage(RE::LevelUpMenu* a_menu, const RE::Actor
 	message->buttonText.push_back(sNo->GetString());
 
 	message->isCancellable = true;
-	message->cancelOptionIndex = message->buttonText.size() - 1;
+	message->cancelButtonIndex = message->buttonText.size() - 1;
 
 	message->callback = RE::BSTSmartPointer<RE::IMessageBoxCallback>{ new AttributeHandlerCallback(a_menu, a_attribute, a_derived) };
 
-	message->QueueMessage();
+	RE::MessageBoxMenu::QueueMessage(message);
 
 	INFO("AttributeHandler::ConstructMessage ~ Queued Message!");
 }
@@ -163,7 +163,7 @@ auto AttributeHandler::GetAttributeStringList(const RE::ActorValue a_attribute, 
 		
 		if (!a_a.attribute.hidden) {
 			const auto a_b = a_a.attribute.global.has_value() && a_a.attribute.global.value() ? a_a.attribute.global.value()->value : a_a.attribute.weight;
-			const auto a_c = av_owner->GetBaseActorValue(a_attribute);
+			const auto a_c = av_owner->GetPermanentActorValue(a_attribute);
 
 			result.push_back({ Utility::FormatActorValueName(a_attribute), a_c, Utility::Round(a_c, a_b) });
 		}
@@ -174,7 +174,7 @@ auto AttributeHandler::GetAttributeStringList(const RE::ActorValue a_attribute, 
 			for (const auto& extra : a_d) {
 				if (!extra.second.hidden) {
 					const auto b_a = extra.second.global.has_value() && extra.second.global.value() ? extra.second.global.value()->value : extra.second.weight;
-					const auto b_b = av_owner->GetBaseActorValue(extra.first);
+					const auto b_b = av_owner->GetPermanentActorValue(extra.first);
 
 					result.push_back({ Utility::FormatActorValueName(extra.first), b_b, Utility::Round(b_b, b_a) });
 				}
@@ -186,7 +186,7 @@ auto AttributeHandler::GetAttributeStringList(const RE::ActorValue a_attribute, 
 
 			if (!c_a.attribute.hidden) {
 				const auto c_b = c_a.attribute.global.has_value() && c_a.attribute.global.value() ? c_a.attribute.global.value()->value : c_a.attribute.weight;
-				const auto c_c = av_owner->GetBaseActorValue(a_derived);
+				const auto c_c = av_owner->GetPermanentActorValue(a_derived);
 
 				result.push_back({ Utility::FormatActorValueName(a_derived), c_c, Utility::Round(c_c, c_b) });
 			}
@@ -197,7 +197,7 @@ auto AttributeHandler::GetAttributeStringList(const RE::ActorValue a_attribute, 
 				for (const auto& extra : c_d) {
 					if (!extra.second.hidden) {
 						const auto d_a = extra.second.global.has_value() && extra.second.global.value() ? extra.second.global.value()->value : extra.second.weight;
-						const auto d_b = av_owner->GetBaseActorValue(extra.first);
+						const auto d_b = av_owner->GetPermanentActorValue(extra.first);
 
 						result.push_back({ Utility::FormatActorValueName(extra.first), d_b, Utility::Round(d_b, d_a) });
 					}
