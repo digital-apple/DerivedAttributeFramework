@@ -1,8 +1,5 @@
 # # # Settings
 
-# # Patches
-REQ_CoreScripts_AttributeSystem = "0xAD3B24~Requiem.esp"    # The Form ID and Mod Name of the Quest that holds the 'AttributeSystem' Reference Alias.
-
 # # Formatting
 LineBreak = false                                           # Adds a line break to the first whitespace of button names composed of two or more words.
 

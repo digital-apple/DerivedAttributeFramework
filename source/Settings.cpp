@@ -11,8 +11,6 @@ auto Settings::Load() -> std::unordered_map<RE::ActorValue, AttributeHandler::At
 	try {
 		const auto settings = toml::parse(TOML_PATH);
 
-		REQ_CoreScripts_AttributeSystem = Utility::GetFormID(toml::find<std::string_view>(settings, "REQ_CoreScripts_AttributeSystem"));
-
 		LineBreak = toml::find<bool>(settings, "LineBreak");
 
 		CurrentValueColor = toml::find<std::uint32_t>(settings, "CurrentValueColor");

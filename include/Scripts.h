@@ -4,20 +4,58 @@
 
 namespace Scripts
 {
+	using EventResult = RE::BSEventNotifyControl;
+
+	class Events final : public RE::BSTEventSink<RE::TESQuestStartStopEvent>
+	{
+	public:
+		static Events* GetSingleton();
+		static void Register();
+		static void Unregister();
+
+	private:
+		EventResult ProcessEvent(const RE::TESQuestStartStopEvent* Event, RE::BSTEventSource<RE::TESQuestStartStopEvent>*) override;
+
+		Events() = default;
+		Events(const Events&) = delete;
+		Events(Events&&) = delete;
+
+		~Events() override = default;
+
+		Events& operator=(const Events&) = delete;
+		Events& operator=(Events&&) = delete;
+	};
+
 	inline static void Disable()
 	{
-		const auto VM = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+		const auto data_handler = RE::TESDataHandler::GetSingleton();
 
-		if (!VM) {
-			ERROR("Scripts::Disable ~ Failed to access the Virtual Machine!");
+		if (!data_handler) {
+			ERROR("Scripts::Disable ~ Failed to access TESDataHandler!");
 
 			return;
 		}
 
-		const auto REQ_CoreScripts_AttributeSystem = RE::TESForm::LookupByID<RE::TESQuest>(Settings::REQ_CoreScripts_AttributeSystem);
+		const auto requiem_loaded = data_handler->GetLoadedModIndex("Requiem.esp");
+
+		if (!requiem_loaded.has_value()) {
+			INFO("Scripts::Disable ~ Requiem.esp was not found... Ignoring request");
+
+			return;
+		}
+
+		const auto REQ_CoreScripts_AttributeSystem = data_handler->LookupForm<RE::TESQuest>(0xAD3B24, "Requiem.esp");
 
 		if (!REQ_CoreScripts_AttributeSystem) {
 			ERROR("Scripts::Disable ~ Failed to find Quest <REQ_CoreScripts_AttributeSystem>!");
+
+			return;
+		}
+
+		const auto VM = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+
+		if (!VM) {
+			ERROR("Scripts::Disable ~ Failed to access the Virtual Machine!");
 
 			return;
 		}

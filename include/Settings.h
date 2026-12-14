@@ -9,8 +9,6 @@ public:
 
 	static void CreateGameSettings();
 
-	inline static RE::FormID REQ_CoreScripts_AttributeSystem = { 0x0 };
-
 	inline static bool LineBreak = { false };
 
 	inline static std::uint32_t CurrentValueColor = { 0xFF0000 };

@@ -41,6 +41,10 @@ void HandleMessage(SKSE::MessagingInterface::Message* a_message)
         }
         break;
     case SKSE::MessagingInterface::kNewGame:
+        {
+            Scripts::Events::GetSingleton()->Register();
+        }
+        break;
     case SKSE::MessagingInterface::kPostLoadGame:
         {
             Scripts::Disable();
